@@ -19,7 +19,7 @@ niri watches included files too, so live-reload works while editing any of them.
 | `workspaces.kdl`   | Named workspaces that always exist                         |
 | `window-rules.kdl` | Per-application window rules                               |
 | `startup.kdl`      | Processes spawned at session start                         |
-| `misc.kdl`         | Hotkey overlay, CSD preference, screenshot path            |
+| `misc.kdl`         | Hotkey overlay, screenshot path                            |
 
 ## Input
 
@@ -37,17 +37,19 @@ Beyond the niri defaults, the notable ones:
 
 | Key | Action |
 |-----|--------|
-| `Mod+Enter` | Terminal inside toolbox container (`foot toolbox enter`) |
-| `Mod+Shift+Enter` | Plain `foot` terminal |
+| `Mod+Enter` | Terminal inside toolbox container (`alacritty -e toolbox enter`) |
+| `Mod+Shift+Enter` | Plain `alacritty` terminal |
 | `Mod+D` | Rofi app launcher (drun) |
-| `Super+Alt+L` | Lock screen (swaylock) |
 | `Ctrl+Alt+Delete` | Rofi power menu (`~/.config/rofi/powermenu/powermenu.sh`) |
 | `Mod+Q` | Close window |
 | `Mod+H/J/K/L`, arrows | Focus column left / window down / window up / column right |
-| `Mod+Ctrl+` same keys | Move window in that direction |
-| `Mod+Shift+` same keys | Focus monitor in that direction |
+| `Mod+Shift+` same keys | Move column left/right, window down/up |
+| `Mod+Ctrl+` same keys | Focus monitor in that direction |
 | `Mod+Shift+Ctrl+` same keys | Move column to that monitor |
+| `Mod+Home` / `Mod+End` | Focus first / last column (`+Shift` moves the column) |
 | `Mod+U` / `Mod+I`, PgDn/PgUp | Focus workspace down / up |
+| `Mod+Ctrl+` same keys | Move column to workspace down / up |
+| `Mod+Shift+` same keys | Move the workspace itself down / up |
 | `Mod+1`…`Mod+9` | Focus workspace by index |
 | `Mod+Ctrl+1`…`9` | Move column to workspace by index |
 | `Mod+Tab` | Switch to the previous workspace |
@@ -55,18 +57,26 @@ Beyond the niri defaults, the notable ones:
 | `Mod+Shift+N` | Clear the runtime workspace name |
 | `Mod+O` | Toggle the overview |
 | `Mod+R` / `Mod+Shift+R` | Cycle preset column widths forwards / backwards |
+| `Mod+Ctrl+Shift+R` / `Mod+Ctrl+R` | Cycle preset window heights / reset window height |
+| `Mod+Minus` / `Mod+Plus` | Column width −10% / +10% (`+Shift` for window height) |
 | `Mod+F` / `Mod+Shift+F` / `Mod+M` | Maximize column / fullscreen / maximize to screen edges |
+| `Mod+Ctrl+F` | Expand column to the available width |
+| `Mod+C` / `Mod+Ctrl+C` | Center the column / center all visible columns |
 | `Mod+V` / `Mod+Shift+V` | Move window to floating / switch focus floating↔tiling |
 | `Mod+W` | Toggle tabbed column display |
-| `Mod+Comma` / `Mod+Period` | Consume window into column / expel it out |
+| `Mod+Comma` / `Mod+Period` | Consume window into column / expel it out (also `Insert` / `Delete`) |
 | `Print`, `Ctrl+Print`, `Alt+Print` | Screenshot area / screen / window |
+| `Mod+Ctrl+E` | Mirror the focused output fullscreen with `wl-mirror` |
 | `Mod+Shift+P` | Power off the monitors |
 | `Mod+Escape` | Toggle the keyboard-shortcuts inhibitor (escape hatch) |
 | `Mod+Shift+Escape` | Show the hotkey overlay |
-| `Mod+Shift+E` | Quit niri (asks for confirmation) |
+| `Mod+Alt+Backspace` | Quit niri (asks for confirmation) |
 
 Media, volume and brightness keys are bound to `wpctl`, `playerctl` and
-`brightnessctl`, and keep working while the session is locked.
+`brightnessctl`, and keep working while the session is locked. Volume moves in
+5% steps capped at 100%, brightness in 10% steps.
+
+There is no lock-screen bind; locking is left to swayidle (see Autostart).
 
 ## Workspaces
 
@@ -83,7 +93,7 @@ and the declared ones come back on restart.
 ## Appearance
 
 - **Gaps**: 6px, no struts
-- **Default column width**: 50% of the output; presets are 1/3, 1/2, 2/3
+- **Default column width**: 50% of the output; presets are 60%, 50%, 40%
 - **Focus ring**: 2px, `#7fc8ff` active / `#505050` inactive; the border is off
 - **Corners**: 3px radius on all windows, clipped to geometry
 - **Animations**: enabled, `slowdown 0.8`
@@ -98,7 +108,13 @@ and the declared ones come back on restart.
   The app-id is anchored so the Edge PWAs (`msedge-<id>-Default`) are not
   caught; matching on the title does not work because Edge puts a zero-width
   space in it
+- Outlook and Teams PWAs (`msedge-<id>-Default`) open as 40% wide columns
+- The Teams call popup, which carries the plain Edge app-id, is exempted from
+  the Edge rule and floats 32px from the bottom-right corner instead
 - Windows with an empty app-id and title open floating
+- Password managers — Bitwarden (desktop, PWA and Edge extension popup) and
+  KeePassXC — open floating at 1200×900
+- GNOME Calculator, blueman and pavucontrol open floating at 800×600
 
 ## Autostart
 

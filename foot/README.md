@@ -1,14 +1,12 @@
 # Foot config
 
 [foot](https://codeberg.org/dnkl/foot) is the terminal emulator on this desktop:
-a Wayland-native, no-server-required VTE alternative that both sway and niri
-spawn. The whole configuration is one `foot.ini` — three settings on top of
+a Wayland-native, no-server-required VTE alternative. The whole configuration is one `foot.ini` — three settings on top of
 foot's built-in defaults.
 
 | File           | Contents                                              |
 | -------------- | ----------------------------------------------------- |
 | `foot.ini`     | The live config                                       |
-| `foot.ini.bak` | Copy taken before the resize tweaks were added        |
 
 ## Settings
 
@@ -38,24 +36,6 @@ come from foot's compiled-in defaults. In particular the **Tokyo Dark palette
 used by sway, waybar, rofi and nvim is not applied here** — the terminal keeps
 foot's own default scheme.
 
-## Launched from
-
-| Compositor | Bind              | Command                    |
-| ---------- | ----------------- | -------------------------- |
-| niri       | `Mod+Enter`       | `foot toolbox enter`       |
-| niri       | `Mod+Shift+Enter` | `foot`                     |
-| sway       | `Super+Enter`     | `$term --title ToolBox toolbox enter` |
-| sway       | `Super+Shift+Enter` | `$term`                  |
-
-The niri binds name `foot` directly (`../niri/binds.kdl`). The sway binds
-(`../sway/config.d/40-keybind.conf`) go through `$term`, which is not defined in
-these dotfiles: it comes from Fedora's `/etc/sway/config`, the same file that
-supplies `$rofi_cmd`, and on Fedora Sway Atomic it is foot.
-
-The default bind opens a shell inside the toolbox container rather than on the
-host, which is the usual arrangement on an image-based Fedora — the host image
-is immutable, so development tooling lives in the container.
-
 ## Usage
 
 foot reads `$XDG_CONFIG_HOME/foot/foot.ini` (i.e. `~/.config/foot/foot.ini`),
@@ -65,7 +45,7 @@ and `~/.config/foot` is symlinked to this folder:
 ln -s ~/.local/dotfiles/foot ~/.config/foot
 ```
 
-Only `foot.ini` is read; `foot.ini.bak` and this README sit next to it without
-effect. A different file can be forced with `foot -c <path>`, and
-`foot --print-pid` / `footclient` are available if the server mode is ever
-wanted — nothing here uses them.
+Only `foot.ini` is read; this README sits next to it without effect. A
+different file can be forced with `foot -c <path>`, and `foot --print-pid` /
+`footclient` are available if the server mode is ever wanted — nothing here
+uses them.
