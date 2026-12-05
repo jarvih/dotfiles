@@ -45,24 +45,6 @@ alacritty's defaults. In particular the **Tokyo Dark palette used by sway,
 waybar, rofi and nvim is not applied here** — the terminal keeps its own default
 scheme, exactly as foot does.
 
-## Launched from
-
-| Compositor | Bind              | Command                          |
-| ---------- | ----------------- | -------------------------------- |
-| niri       | `Mod+Enter`       | `alacritty -e toolbox enter`     |
-| niri       | `Mod+Shift+Enter` | `alacritty`                      |
-
-The niri binds name `alacritty` directly (`../niri/binds.kdl`). Sway still goes
-through `$term` (`../sway/config.d/40-keybind.conf`), which is not defined in
-these dotfiles: it comes from Fedora's `/etc/sway/config`, and on Fedora Sway
-Atomic that is foot.
-
-The default bind opens a shell inside the toolbox container rather than on the
-host, which is the usual arrangement on an image-based Fedora — the host image
-is immutable, so development tooling lives in the container. Where foot takes
-the command as trailing arguments (`foot toolbox enter`), alacritty needs
-`-e` in front of it.
-
 ## Usage
 
 alacritty reads `$XDG_CONFIG_HOME/alacritty/alacritty.toml` (i.e.

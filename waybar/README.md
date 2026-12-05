@@ -33,7 +33,10 @@ running compositor provides.
   name, or its index when the workspace is unnamed (see `../niri/workspaces.kdl`)
 - **sway/scratchpad** — hidden while empty, tooltip shows `{app}: {title}`
 - **sway/mode** — shown only while a sway binding mode is active
-- **clock** — `dd.mm. HH:MM`, tooltip shows a month calendar
+- **clock** — `dd.mm. HH:MM`; the tooltip shows a calendar with ISO week
+  numbers on the left and today highlighted in yellow. Right-click toggles
+  between month and year view, scrolling moves back and forth, left-click
+  returns to today
 - **battery** — percentage with a Nerd Font icon ramp, `format-alt` (click)
   shows remaining time, warning at 30% and critical at 15%
 - **network** — SSID over wifi, IP over ethernet, tooltip adds interface,

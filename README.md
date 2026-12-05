@@ -14,10 +14,11 @@ one bar, one launcher and one Tokyo Dark palette.
 | [`waybar/`](waybar/README.md) | Waybar status bar, shared by both compositors                |
 | [`rofi/`](rofi/README.md)     | Rofi launcher, SSH menu and power menu                       |
 | [`foot/`](foot/README.md)     | Foot terminal                                                |
-| [`alacritty/`](alacritty/README.md) | Alacritty terminal, spawned by niri                   |
+| [`alacritty/`](alacritty/README.md) | Alacritty terminal                                    |
 | [`kanshi/`](kanshi/README.md) | Output profiles for docked and undocked use                  |
+| `xdg-desktop-portal/`         | Portal backends for niri: GNOME by default, GTK file chooser, app chooser and URL opener |
 
-Every folder has its own `README.md` with the details.
+Every folder except `xdg-desktop-portal/` has its own `README.md` with the details.
 
 ## Shared pieces
 
